@@ -1,0 +1,16 @@
+{
+  "generator": "Built-in image_gen",
+  "revision": 4,
+  "page": "Calendar",
+  "output": "calendar-external-details-v4.png",
+  "theme": "予定と発信を見渡す",
+  "image": "区別・共有・見つけやすさ",
+  "displayFields": [
+    "イベント名",
+    "開催日時",
+    "開催地",
+    "イベントHP"
+  ],
+  "participantNamesDisplayed": false,
+  "prompt": "Use case: precise UI edit of current CoMoFell calendar detail mockup.\nImage 1 is the edit target. The user has corrected the requirement: OMIT PARTICIPATING MEMBER NAMES.\nMake ONLY this local change to the selected Jan30 external-event detail panel:\nREMOVE the ENTIRE table row labeled \"参加メンバー名\", including linked chips \"メンバー名A\" and \"メンバー名B\". Do not leave any member names, avatar, participant count, empty row, replacement participant field or placeholder in this panel.\nThe table must now have EXACTLY FOUR rows:\n1 label \"イベント名\" value \"配信技術勉強会\".\n2 label \"開催日時\" value \"2027.01.30（土）\" and \"14:00–17:00（日本時間）\" on two natural lines.\n3 label \"開催地\" value \"東京都内・サンプル会場\".\n4 label \"イベントHP\" with blue outlined button \"イベントHPへ ↗\".\nBring the last row up to close the removed row, neatly shorten the panel border or redistribute modest table padding. Keep alignment and readability, original OPEN SPACE palette and same Noto Sans JP-like font.\nKeep header of selected panel exact \"2027.01.30（土）の予定\", and badges \"参加\" / \"勉強会\" / \"表示例\".\nFooter disclaimer changes to \"デザイン検討用 / イベント・記事・日程・会場はサンプル\", without 人物 because there are no members in this mockup.\nKeep everything else unchanged: original CoMoFell logo, pale watermark behind page title, all 8 navigation links with Calendar active, breadcrumb, original hero text, checked relationship filters green 主催・協賛 / blue outline 注目・参加 / gray blog, event-format dropdown, Japan-time note, previous/next month and 今日 controls, correct January 2027 Monday-first calendar matrix, all SIX title entries, dark navy selected Jan30 border, legend and name display. Do not change event chips into relationship labels.\nExact calendar grid remains:\n月 火 水 木 金 土 日\n28 29 30 31 1 2 3\n4 5 6 7 8 9 10\n11 12 13 14 15 16 17\n18 19 20 21 22 23 24\n25 26 27 28 29 30 31.\nAll original Jan9/Jan16 blog titles, Jan16 owned event, Jan20 watched event, Jan23 sponsored event, Jan30 attended event remain in correct cells with names and colors.\nKeep top design review strip \"CALENDAR / 注目・参加の詳細案\", \"テーマ：予定と発信を見渡す\", \"イメージ：区別・共有・見つけやすさ\".\nDo not add photographs, venue maps, avatars, new content, extra controls, second panel or mobile/device frame. Output ONE complete clean front-facing desktop PNG with full header/calendar/4-row detail/footer visible. Preserve typography, linework, colors and overall proportions of target. Four fields only, member information absent."
+}

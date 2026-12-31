@@ -1,0 +1,20 @@
+---
+import { SITE } from '../config';
+import { getLegalPages } from '../lib/content';
+import { isExternal, withBase } from '../lib/url';
+
+const legal = (await getLegalPages()).map(({ id, data }) => ({ label: data.title, href: `/${id}/` }));
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <span class="site-footer__copyright">© {SITE.title}</span>
+  <nav aria-label="フッターナビゲーション">
+    {
+      [...legal, ...SITE.footer].map(({ label, href }) => (
+        <a href={withBase(href)} {...(isExternal(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</footer>

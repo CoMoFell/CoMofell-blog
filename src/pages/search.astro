@@ -1,0 +1,13 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import SearchBox from '../components/SearchBox.vue';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="検索" description="CoMoFellの情報をキーワードで検索">
+  <Breadcrumbs items={[{ label: '検索' }]} />
+  <PageHero title="検索" lead="知りたいことに、まっすぐ。" description="記事やイベント、CoMoFellの情報をキーワードで探せます。" />
+  <SearchBox client:load />
+  <noscript><p>検索にはJavaScriptが必要です。</p></noscript>
+</BaseLayout>

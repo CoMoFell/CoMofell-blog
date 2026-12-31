@@ -1,0 +1,19 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EventTree from '../components/EventTree.vue';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEvents } from '../lib/content';
+import { isHosted } from '../lib/event';
+import { builtAt } from '../lib/publish';
+
+const events = (await getEvents()).filter(isHosted);
+---
+
+<BaseLayout title="イベントツリー" description="CoMoFellの次回イベントと、これまでの開催の歩み">
+  <Breadcrumbs items={[{ label: 'イベントツリー' }]} />
+  <PageHero title="イベントツリー" lead="学びと交流の歩みを、ひとつにつなぐ。" description="次回の開催予定と、これまでのイベントを紹介します。" />
+  <div {...(events.length > 0 && { 'data-pagefind-body': true, 'data-pagefind-filter': 'type:イベント', 'data-pagefind-meta': 'title:イベントツリー' })}>
+    <EventTree client:load events={events} builtAt={builtAt} />
+  </div>
+</BaseLayout>

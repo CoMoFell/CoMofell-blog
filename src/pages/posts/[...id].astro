@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import TagList from '../../components/TagList.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/date';
+import { getPublishedPosts, type Post } from '../../lib/posts';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, coverImage, coverAlt } = post.data;
+const author = post.data.author && (await getEntry(post.data.author));
+if (post.data.author && !author) {
+  throw new Error(`${post.id}: author「${post.data.author.id}」が src/content/members/ にありません`);
+}
+const { Content, headings } = await render(post);
+---
+
+<BaseLayout title={title} description={description} type="article">
+  <Breadcrumbs items={[{ label: 'blog', href: '/blog/' }, { label: '記事' }]} />
+  <article class="blog-article" data-pagefind-body data-pagefind-filter="type:blog">
+    <header class="article-header brand-divider">
+      <div class="article-meta" data-pagefind-ignore>
+        <TagList tags={tags.map((name) => ({ name }))} />
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>(更新: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)</span>}
+      </div>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <p class="article-description">{description}</p>
+      {author && !author.data.draft && <a class="article-author text-link" href={withBase(`/profile/#${author.id}`)} data-pagefind-ignore>執筆：{author.data.name} <span aria-hidden="true">→</span></a>}
+    </header>
+    <div class="document-grid">
+      <div class="prose">{coverImage && <Image src={coverImage} alt={coverAlt ?? ''} width={1200} loading="eager" />}<Content /><div class="article-tags" data-pagefind-ignore><TagList tags={tags.map((name) => ({ name }))} /></div></div>
+      {headings.some((heading) => heading.depth === 2) && <aside class="toc" aria-label="記事の目次" data-pagefind-ignore><h2 class="section-title">目次</h2><ol>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></aside>}
+    </div>
+  </article>
+  <div class="centered-actions"><a class="button" href={withBase('/blog/')}>blog一覧へ戻る <span aria-hidden="true">→</span></a></div>
+</BaseLayout>
+
+<style>
+  .article-header { padding: 40px 12px 35px; margin-bottom: 32px; }
+  .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 20px; color: var(--text-muted); font-size: 14px; }
+  .article-header h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 4vw, 3rem); }
+  .article-description { font-size: 19px; margin-bottom: 20px; }
+  .article-author { font-size: 14px; }
+  .article-tags { border-top: 1px solid var(--border); padding-top: 22px; margin-top: 36px; }
+  .document-grid { padding-inline: 12px; }
+  @media (max-width: 760px) { .article-header { padding: 30px 0; } .article-description { font-size: 16px; } .document-grid { padding-inline: 0; } }
+</style>

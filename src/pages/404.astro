@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="ページが見つかりません" noindex>
+  <PageHero title="ページが見つかりません" description="移動または削除された可能性があります。" />
+  <div class="centered-actions"><a class="button" href={withBase('/')}>ロビーへ戻る →</a></div>
+</BaseLayout>

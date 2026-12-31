@@ -1,0 +1,77 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CommunityIntro from '../components/CommunityIntro.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { getMembers } from '../lib/content';
+import { withBase } from '../lib/url';
+
+const members = await Promise.all(
+  (await getMembers()).map(async ({ id, data, ...entry }) => ({
+    id,
+    ...data,
+    Content: (await render({ id, data, ...entry })).Content,
+    links: [{ label: 'GitHub', platform: 'github', url: `https://github.com/${data.github}` }, ...data.socials],
+  })),
+);
+
+const activities = [
+  { title: 'カンファレンス・勉強会の運営', description: '学生とエンジニアが交流する場所を作り、ともに成長できるカンファレンスや勉強会を運営します。' },
+  { title: 'イベントへの技術支援', description: 'イベントへのフリーWiFi提供やオンライン配信を行います。' },
+  { title: 'OSSを活用した運営支援', description: 'OSSを活用し、組織運営を補助します。' },
+];
+---
+
+<BaseLayout title="プロフィール">
+  <Breadcrumbs items={[{ label: 'プロフィール' }]} />
+  <CommunityIntro profile />
+  <div data-pagefind-body data-pagefind-filter="type:ページ" data-pagefind-meta="title:プロフィール">
+  <section class="section" aria-labelledby="activities-heading">
+    <h2 class="section-title" id="activities-heading">私たちの活動</h2>
+    <ol class="activity-list">{activities.map((activity, index) => <li><span class="activity-number">{String(index + 1).padStart(2, '0')}</span><div><h3>{activity.title}</h3><p>{activity.description}</p></div></li>)}</ol>
+  </section>
+  {members.length > 0 && <section class="section" aria-labelledby="members-heading">
+    <h2 class="section-title" id="members-heading">メンバー紹介</h2>
+    <div class="member-grid">{members.map(({ id, name, github, roles, links, Content }) => <article class="member-card" id={id}>
+      <img class="member-card__avatar" src={`https://github.com/${github}.png?size=264`} alt="" width="132" height="132" loading="lazy" />
+      <h3>{name}</h3><p class="member-card__handle">@{github}</p>
+      <div class="member-card__roles">{roles.map((role) => <span class="badge badge--blue">{role}</span>)}</div>
+      <div class="member-card__bio"><Content /></div>
+      <SocialLinks links={links} />
+    </article>)}</div>
+  </section>}
+  <section class="section" aria-labelledby="organization-heading">
+    <h2 class="section-title" id="organization-heading">団体情報</h2>
+    <table class="data-table"><tbody>
+      <tr><th scope="row">団体名</th><td>{SITE.title}</td></tr>
+      <tr><th scope="row">英語名</th><td>{SITE.englishName}</td></tr>
+      {SITE.socials.length > 0 && <tr><th scope="row">公式SNS</th><td><SocialLinks links={SITE.socials} /></td></tr>}
+      <tr><th scope="row">連絡先</th><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
+    </tbody></table>
+  </section>
+  </div>
+  <div class="profile-links section"><h2 class="section-title">活動の記録を見る</h2><a class="button" href={withBase('/events/')}>イベントツリーへ <span aria-hidden="true">→</span></a><a class="button" href={withBase('/blog/')}>blogへ <span aria-hidden="true">→</span></a></div>
+</BaseLayout>
+
+<style>
+  .activity-list { padding: 0; margin: 0; list-style: none; }
+  .activity-list li { display: flex; align-items: center; gap: 30px; padding: 25px 20px; border-bottom: 1px solid var(--border); }
+  .activity-number { display: grid; place-items: center; flex: 0 0 75px; height: 62px; border-radius: 12px; background: var(--green-soft); color: #538d20; font-size: 31px; font-weight: 800; }
+  .activity-list li > div { padding-left: 28px; border-left: 1px solid var(--border-strong); }
+  .activity-list h3 { margin: 0 0 5px; font-size: 23px; }
+  .activity-list p { margin: 0; }
+  .member-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .member-card { padding: 26px 24px; border: 1px solid var(--border-strong); border-radius: var(--radius); }
+  .member-card__avatar { display: block; width: 132px; height: 132px; margin: 0 auto 24px; border-radius: 50%; background: #e4f1d5; }
+  .member-card h3 { margin: 0; font-size: 22px; }
+  .member-card__handle { margin: 0 0 8px; color: var(--text-muted); font-size: 14px; }
+  .member-card__roles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .member-card__bio { margin-block: 16px; font-size: 14px; }
+  .member-card :global(.social-links) { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 10px; }
+  .profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .profile-links .section-title { margin: 0 auto 0 0; }
+  @media (max-width: 900px) { .member-card { padding: 20px 16px; } .member-card :global(.social-links) { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .member-grid { grid-template-columns: 1fr; } .member-card { padding: 26px; } .member-card :global(.social-links) { grid-template-columns: 1fr 1fr; } .activity-list li { padding: 20px 0; gap: 15px; align-items: flex-start; } .activity-number { flex-basis: 48px; height: 44px; font-size: 23px; } .activity-list li > div { padding-left: 15px; } .activity-list h3 { font-size: 18px; } .activity-list p { font-size: 14px; } .profile-links .section-title { width: 100%; } }
+</style>

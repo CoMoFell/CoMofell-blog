@@ -1,0 +1,62 @@
+# サイト名・連絡先・リンクの設定。変更して main にマージすると、全ページに反映される。
+#
+# リンク先(href)の書き方
+#   サイト内: "/blog/" のように / で始めて / で終える
+#   サイト外: "https://..." の形で書く(別タブで開く)
+
+title: "CoMoFell"
+englishName: "Community of Engineers & Learners Lab."
+description: "学生とエンジニアが交流し、ともに成長するカンファレンスや勉強会を運営するCoMoFellの公式サイト。"
+email: "official@comofell.jp"
+
+# このタグが付いた記事はロビーの「最新情報」に、それ以外は「最新のblog」に表示する。
+newsTags:
+  - "お知らせ"
+
+# ヘッダーのリンク。group はサイトマップでの見出し。
+navigation:
+  - label: "ロビー"
+    href: "/"
+    group: "はじめての方へ"
+    description: "CoMoFellの紹介と、最新情報・最新blog。"
+  - label: "プロフィール"
+    href: "/profile/"
+    group: "はじめての方へ"
+    description: "活動内容、メンバー、公式SNS・連絡先。"
+  - label: "イベントツリー"
+    href: "/events/"
+    group: "イベントを見る"
+    description: "次回開催と、開催済みイベントの歩み。"
+  - label: "blog"
+    href: "/blog/"
+    group: "記事を読む"
+    description: "技術のメモやイベントレポートを読む。"
+  - label: "Calendar"
+    href: "/calendar/"
+    group: "イベントを見る"
+    description: "イベントとblog公開日をまとめて確認。"
+  - label: "ランキング"
+    href: "/ranking/"
+    group: "記事を読む"
+    description: "よく読まれている記事を探す。"
+  - label: "検索"
+    href: "/search/"
+    group: "情報を探す"
+    description: "キーワードでサイトの情報を探す。"
+  - label: "サイトマップ"
+    href: "/sitemap/"
+    group: "情報を探す"
+    description: "サイト全体の構成と各ページのご案内。"
+
+# フッターのリンク。公開中の法律関係ページ(src/content/legal/)は自動で追加される。
+footer:
+  - label: "サイトマップ"
+    href: "/sitemap/"
+
+# 公式SNS。platform が github / x / youtube / note ならアイコンも表示する。
+# 例:
+#   socials:
+#     - label: "GitHub"
+#       platform: "github"
+#       url: "https://github.com/アカウント名"
+socials: []

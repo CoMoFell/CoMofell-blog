@@ -1,0 +1,42 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { getLegalPages } from '../lib/content';
+import { withBase } from '../lib/url';
+
+const groups = [...new Set(SITE.navigation.map((link) => link.group))].map((title) => ({
+  title,
+  links: SITE.navigation.filter((link) => link.group === title),
+}));
+const legal = await getLegalPages();
+---
+
+<BaseLayout title="サイトマップ">
+  <Breadcrumbs items={[{ label: 'サイトマップ' }]} />
+  <PageHero title="サイトマップ" lead="CoMoFellの情報へ、迷わず。" description="目的に合わせて、各ページへ移動できます。" />
+  <div class="sitemap-grid">{groups.map((group) => <section class="sitemap-panel"><h2 class="section-title">{group.title}</h2><ul>{group.links.map((page) => <li><div class="sitemap-panel__link"><a href={withBase(page.href)} aria-current={page.href === '/sitemap/' ? 'page' : undefined}>{page.label} <span aria-hidden="true">→</span></a>{page.href === '/sitemap/' && <span class="badge badge--gray">このページ</span>}</div><p>{page.description}</p></li>)}</ul></section>)}</div>
+  {legal.length > 0 && <section class="sitemap-panel sitemap-legal"><h2 class="section-title">ご利用にあたって</h2><ul>{legal.map(({ id, data }) => <li><a href={withBase(`/${id}/`)}>{data.title} <span aria-hidden="true">→</span></a><p>{data.description}</p></li>)}</ul></section>}
+  <p class="contact-line"><strong>お問い合わせ</strong><a href={`mailto:${SITE.email}`}><span aria-hidden="true">✉ </span>{SITE.email}</a></p>
+</BaseLayout>
+
+<style>
+  .sitemap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .sitemap-panel { padding: 26px 28px; border: 1px solid var(--border-strong); border-radius: var(--radius); }
+  .sitemap-panel .section-title { font-size: 28px; margin-bottom: 16px; }
+  .sitemap-panel ul { list-style: none; padding: 0; margin: 0; }
+  .sitemap-panel li { padding: 18px 0 14px; }
+  .sitemap-panel li + li { border-top: 1px solid var(--border); }
+  .sitemap-panel a { font-size: 24px; font-weight: 800; text-decoration: none; }
+  .sitemap-panel a:hover { text-decoration: underline; }
+  .sitemap-panel p { margin: 6px 0 0; font-size: 15px; }
+  .sitemap-panel__link { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .sitemap-panel__link .badge { font-size: 11px; }
+  .sitemap-legal { margin-top: 24px; }
+  .sitemap-legal ul { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .sitemap-legal li { padding-bottom: 0; }
+  .sitemap-legal li + li { border-top: 0; border-left: 1px solid var(--border); padding-left: 26px; }
+  .sitemap-legal a { font-size: 20px; }
+  @media (max-width: 680px) { .sitemap-grid { grid-template-columns: 1fr; gap: 18px; } .sitemap-panel { padding: 22px; } .sitemap-panel .section-title { font-size: 24px; } .sitemap-panel a { font-size: 22px; } .sitemap-legal ul { grid-template-columns: 1fr; gap: 0; } .sitemap-legal li { padding-block: 16px; } .sitemap-legal li + li { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; } .sitemap-legal a { font-size: 19px; } }
+</style>

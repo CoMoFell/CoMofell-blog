@@ -1,0 +1,24 @@
+---
+import PostList from '../../components/PostList.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, groupByTag, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const groups = groupByTag(await getPublishedPosts());
+  return groups.map(([tag, posts]) => ({ params: { tag }, props: { tag, posts } }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`タグ: ${tag}`} description={`「${tag}」の記事一覧`}>
+  <Breadcrumbs items={[{ label: 'blog', href: '/blog/' }, { label: 'タグ', href: '/tags/' }, { label: tag }]} />
+  <PageHero title={tag} lead="テーマから広がる、学びの記録。" description={`「${tag}」の公開記事を紹介します。`} />
+  <PostList posts={posts} />
+</BaseLayout>

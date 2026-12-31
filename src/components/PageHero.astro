@@ -1,0 +1,14 @@
+---
+import { withBase } from '../lib/url';
+interface Props { title: string; lead?: string; description?: string }
+const { title, lead, description } = Astro.props;
+---
+
+<header class="page-hero brand-divider">
+  <img class="page-hero__watermark" src={withBase('/brand/comofell.png')} alt="" width="500" height="500" aria-hidden="true" />
+  <div class="page-hero__content">
+    <h1>{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    {description && <p class="page-hero__description">{description}</p>}
+  </div>
+</header>

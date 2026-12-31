@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, groupByTag, type Post } from '../../lib/posts';
+import { tagUrl, withBase } from '../../lib/url';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPublishedPosts(), { pageSize: 10 })) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+const { page } = Astro.props;
+const tags = groupByTag(await getPublishedPosts()).map(([tag]) => tag);
+const pageUrl = (number: number) => withBase(number === 1 ? '/blog/' : `/blog/${number}/`);
+---
+
+<BaseLayout title={page.currentPage === 1 ? 'blog' : `blog（${page.currentPage}ページ目）`} description="技術のメモやイベントの記録">
+  <Breadcrumbs items={[{ label: 'blog' }]} />
+  <PageHero title="blog" lead="学びと実践を、記録に残す。" description="技術のメモやイベントの記録を、新しい順に紹介します。" />
+  {
+    tags.length > 0 && (
+      <nav class="filter" aria-label="記事のタグ">
+        <span class="filter__label">タグ</span>
+        {tags.map((tag) => <a class="filter__option" href={tagUrl(tag)}>{tag}</a>)}
+        <span class="filter__aside">新しい順 ↓</span>
+      </nav>
+    )
+  }
+  {page.data.length ? <PostList posts={page.data} /> : <p class="empty-state">記事を準備しています。</p>}
+  {
+    page.lastPage > 1 && (
+      <nav class="pagination" aria-label="ページ送り">
+        {page.currentPage > 1 && <a href={pageUrl(page.currentPage - 1)}>← 前へ</a>}
+        {Array.from({ length: page.lastPage }, (_, index) => index + 1).map((number) => (
+          <a href={pageUrl(number)} aria-current={number === page.currentPage ? 'page' : undefined}>{number}</a>
+        ))}
+        {page.currentPage < page.lastPage && <a href={pageUrl(page.currentPage + 1)}>次へ →</a>}
+      </nav>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+  .pagination a { padding: 5px 17px; border: 1px solid var(--border-strong); border-radius: 9px; font-weight: 750; text-decoration: none; }
+  .pagination a[aria-current] { border-color: var(--green); background: var(--green); color: var(--text); }
+</style>

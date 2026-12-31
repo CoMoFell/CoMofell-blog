@@ -1,0 +1,38 @@
+{
+  "generator": "Built-in image_gen",
+  "revision": 3,
+  "base": "profile-socials-v2.png",
+  "output": "profile-contact-icons-v3.png",
+  "contact": "official@comofell.jp",
+  "officialIconReferences": [
+    {
+      "platform": "github",
+      "page": "https://brand.github.com/foundations/logo",
+      "download": "https://brand.github.com/GitHub_Logos.zip",
+      "file": "selected/github.png",
+      "original": "github/GitHub Logos/PNG/GitHub_Invertocat_Black_Clearspace.png"
+    },
+    {
+      "platform": "x",
+      "page": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "download": "https://cdn.sanity.io/files/kjy2lb0k/production/3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c.zip?dl=x-logo.zip",
+      "file": "selected/x.png",
+      "original": "x/logo-black.png"
+    },
+    {
+      "platform": "youtube",
+      "page": "https://brand.youtube/youtube-icon/",
+      "download": "https://www.gstatic.com/marketing-cms/78/29/3e68a1414bb28d0b7e47b44c3c91/youtube-icon.zip",
+      "file": "selected/youtube.png",
+      "original": "youtube/icon-pack/YouTube_Icon/Digital/01 Red/yt_icon_red_digital.png"
+    },
+    {
+      "platform": "note",
+      "page": "https://www.help-note.com/hc/ja/articles/360000235582",
+      "download": "https://www.help-note.com/hc/ja/article_attachments/17204878543513",
+      "file": "selected/note.png",
+      "original": "note/note Visual Identity/main/icon.png"
+    }
+  ],
+  "prompt": "Use case: ui-mockup / contact and official social-icon refinement.\nImage 1 is EDIT TARGET: CoMoFell profile page, SNS version.\nImages 2–5 are EXACT OFFICIAL BRAND ASSETS downloaded from official distribution sites, supporting inserts in this order:\n2 GitHub black Invertocat with clear space.\n3 X black logo.\n4 YouTube official red play-button icon.\n5 note official black \"n\" small-use icon on a square white area.\nUse the supplied official icons, preserving their shapes, colors, aspect ratios and clear space. Do not redraw as generic icons, letters, emoji, substitute font icons, circles, rounded app badges or invented marks. Do not recolor logos blue or green. Labels remain normal site's font. In particular YouTube stays official red with white play triangle; note stays official black n.\nCreate ONE revised complete front-facing desktop profile-page PNG, tall portrait with fully visible footer, high legibility. Keep OPEN SPACE white/pale-green/navy/green-blue layout, common header with all eight links and active プロフィール, original CoMoFell logo and faint background watermark, uniform Noto Sans JP-like typography and exact organization facts. No device, browser chrome or perspective. Keep same general width and layout, add only enough page height for the contact row. No new photographs.\nCHANGES:\n1. Top design-review strip title becomes \"PROFILE / 連絡先・SNS\". Preserve exact theme \"テーマ：交流と技術で、ともに成長\" and image \"イメージ：開放感・信頼感・顔が見える活動\".\n2. In EACH of the THREE member cards, replace plain SNS text links with official ICON PLUS SMALL SERVICE NAME, in same neat two-by-two grid:\nrow1: supplied GitHub icon + \"GitHub\"; supplied X icon + \"X\"\nrow2: supplied YouTube icon + \"YouTube\"; supplied note n icon + \"note\".\nIcons must be large enough to distinguish with adequate breathing room, roughly 24–28px apparent size on desktop, preserving each shape's proportions and source whitespace. External-arrow glyph optional but do not crowd. Text links can retain subtle blue underline; icons keep official source colors. Retain GitHub-avatar PLACEHOLDERS at card tops, \"メンバー名\", \"@github-user\", \"役割・担当\", and single sentence \"自己紹介をここに表示します。\". These are sample member cards with no actual member accounts provided.\n3. In 団体情報 table, keep 団体名 : CoMoFell and 英語名 : Community of Engineers & Learners Lab.\nUpdate existing 公式SNS row so it has the SAME FOUR original official icons plus labels, in a horizontal row with generous spacing: GitHub / X / YouTube / note. No invented account handles, actual link URLs unknown. This row is for CoMoFell official accounts.\nADD ONE NEW ROW to that same table, below 公式SNS:\nleft header EXACT \"連絡先\".\nright value EXACT \"official@comofell.jp\" in readable blue underlined link style, optional small neutral envelope outline at left. It represents a mailto link to that exact address, but show ONLY address, never literal mailto: syntax. This email is REAL user-provided organization contact, not a placeholder. Spell \"official@comofell.jp\" precisely, lowercase, no spaces and no added dots. Do not add a contact form, a large CTA banner, a second email field or member emails.\n4. Footer small note \"デザイン検討用 / メンバー・SNSリンクはサンプル\".\nEverything else remains unchanged. Preserve all factual copy including:\n\"学生とエンジニアが、\" newline \"ともに成長する場所。\"\n\"Community of Engineers & Learners Lab.\"\n\"交流の機会をつくり、学びの場を技術で支えます。\"\n\"カンファレンス・勉強会の運営\"\n\"学生とエンジニアが交流する場所を作り、ともに成長できるカンファレンスや勉強会を運営します。\"\n\"イベントへの技術支援\"\n\"イベントへのフリーWiFi提供やオンライン配信を行います。\"\n\"OSSを活用した運営支援\"\n\"OSSを活用し、組織運営を補助します。\"\nKeep the three activity rows and bottom イベントツリー/blog links, no news/calendar/countdown/ranking modules. No MD or API implementation text on public page. No invented data. Exact supplied OFFICIAL icons and the precise CONTACT EMAIL are the whole objective. Deliver one crisp complete page PNG with moderate whitespace, no cropped header/footer."
+}

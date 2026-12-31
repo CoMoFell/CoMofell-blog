@@ -1,0 +1,27 @@
+---
+import type { SocialLink } from '../lib/schema';
+import { withBase } from '../lib/url';
+
+interface Props {
+  links: SocialLink[];
+}
+const { links } = Astro.props;
+const icons = ['github', 'x', 'youtube', 'note'];
+---
+
+<ul class="social-links" aria-label="SNS">
+  {
+    links.map(({ label, platform, url }) => (
+      <li>
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          {platform && icons.includes(platform) && (
+            <img src={withBase(`/brand/social/${platform}.png`)} alt="" width="24" height="24" loading="lazy" />
+          )}
+          {label}
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only">（外部サイト）</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
