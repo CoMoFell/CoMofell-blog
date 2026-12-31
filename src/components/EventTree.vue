@@ -85,6 +85,25 @@ ol { margin: 0; padding: 0 14px 22px; list-style: none; }
 .tree__card time { display: block; font-size: 24px; font-weight: 800; }
 .tree__card h4 { margin: 8px 0 10px; font-size: 21px; }
 .tree__card .text-link { font-size: 13px; }
+/* スクロールに合わせて幹が伸び、丸 → 枝 → カードの順に現れる。
+   圧縮時に壊れるため、animation-timeline は省略形の animation と一緒に使わない。 */
+@keyframes trunk { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes dot { from { scale: 0; } }
+@keyframes branch { from { scale: 0 1; } }
+@keyframes slide { from { opacity: 0; translate: var(--from) 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tree::before, .tree__item::before, .tree__item::after, .tree__card { animation-timing-function: linear; animation-fill-mode: both; }
+    .tree { view-timeline: --tree; view-timeline-inset: 0px 40px; }
+    .tree::before { animation-name: trunk; animation-timeline: --tree; animation-range: entry-crossing 0% entry-crossing 100%; }
+    .tree__item { --from: -24px; view-timeline: --event; }
+    .tree__item--right { --from: 24px; }
+    .tree__item::before { transform-origin: right; animation-name: branch; animation-timeline: --event; animation-range: entry 100px entry 150px; }
+    .tree__item--right::before { transform-origin: left; }
+    .tree__item::after { animation-name: dot; animation-timeline: --event; animation-range: entry 90px entry 120px; }
+    .tree__card { animation-name: slide; animation-timeline: --event; animation-range: entry 80px entry 170px; }
+  }
+}
 @media (max-width: 680px) {
   .upcoming { padding: 22px; }
   .upcoming__label { gap: 16px; }
@@ -93,7 +112,8 @@ ol { margin: 0; padding: 0 14px 22px; list-style: none; }
   ol { padding: 0 0 24px 40px; }
   .tree__item, .tree__item--right { width: 100%; margin: 0; }
   .tree__item + .tree__item { margin-top: 22px; }
-  .tree__item::before { left: -27px; right: auto; width: 27px; }
+  .tree__item { --from: -16px; }
+  .tree__item::before { left: -27px; right: auto; width: 27px; transform-origin: left; }
   .tree__item::after { left: -35px; right: auto; }
   .tree__card { padding: 18px; }
   .tree__card time { font-size: 20px; }
