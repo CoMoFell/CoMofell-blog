@@ -1,0 +1,49 @@
+{
+  "sample": true,
+  "query": "配信",
+  "selectedType": "all",
+  "counts": {
+    "all": 4,
+    "blog": 2,
+    "event": 1,
+    "page": 1
+  },
+  "results": [
+    {
+      "id": "streaming-report-example",
+      "type": "blog",
+      "title": "はじめてのオンライン配信を振り返る",
+      "pubDate": "2026-09-12T09:00:00+09:00",
+      "excerpt": "オンライン配信の準備や、当日の気づきをまとめた活動の記録です。",
+      "url": "/posts/streaming-report-example/"
+    },
+    {
+      "id": "streaming-study-example",
+      "type": "event",
+      "title": "配信技術勉強会",
+      "category": "勉強会",
+      "relationships": [
+        "attending"
+      ],
+      "startsAt": "2027-01-30T14:00:00+09:00",
+      "endsAt": "2027-01-30T17:00:00+09:00",
+      "location": "東京都内・サンプル会場",
+      "url": "https://example.com/external/streaming-study/"
+    },
+    {
+      "id": "profile",
+      "type": "page",
+      "title": "プロフィール",
+      "excerpt": "カンファレンスや勉強会の運営、フリーWiFi・オンライン配信、OSSを活用した運営支援を紹介します。",
+      "url": "/profile/"
+    },
+    {
+      "id": "wifi-record-example",
+      "type": "blog",
+      "title": "イベントを支える、WiFi構築の記録",
+      "pubDate": "2026-11-28T09:00:00+09:00",
+      "excerpt": "会場の条件を整理し、オンライン配信を支えるネットワーク構成の検討を記録します。",
+      "url": "/posts/wifi-record-example/"
+    }
+  ]
+}

@@ -1,7 +1,26 @@
 # CoMofell-blog
 
 MarkdownをPRで追加し、`main` にマージすると公開されるブログです。
-Astro(ページ生成)、Vue.js(画面)、Rust/WASM(背景描画)で作り、GitHub Pagesで公開します。
+Astro(ページ生成)、Vue.js(画面)で作り、GitHub Pagesで公開します。
+
+## 内容を更新する
+
+次のファイルを変更して `main` にマージすると、関係するページがすべて自動で更新されます。
+各フォルダの `_template.md` をコピーして使ってください(`_` で始まるファイルは公開されません)。
+
+| 更新したい内容 | 編集する場所 | 反映先 |
+| --- | --- | --- |
+| 記事・お知らせ | `src/content/posts/*.md` | ロビー、blog、タグ、Calendar、検索、RSS |
+| イベント | `src/content/events/*.md` | ロビーの次回イベントと最新情報、イベントツリー、Calendar、検索 |
+| メンバー | `src/content/members/*.md` | プロフィール、記事の執筆者、検索 |
+| リンク・公式SNS・連絡先 | `src/data/site.yaml` | ヘッダー、フッター、サイトマップ、プロフィール |
+| 規約・ポリシー | `src/content/legal/*.md` | 各ページ、フッター、サイトマップ、検索 |
+
+- **最新情報**: 「お知らせ」タグの記事と、公開したイベントから新しい2件を表示します。それ以外の記事は「最新のblog」に出ます。対象のタグは `site.yaml` の `newsTags` で変えられます。
+- **次回イベント**: 主催・協賛(`organizer` / `sponsor`)で `status: "scheduled"` のうち、最も近いものを表示します。
+- **開催済みイベント**: 終了後に `status: "completed"` へ変更すると、イベントツリーに載ります。自動では載りません。
+- **規約・ポリシー**: 現在は草案(`draft: true`)のため、公開サイトには出ません。互いにリンクしているので、2つ同時に公開してください。[公開前の確認事項](design/legal/README.md)も参照してください。
+- URLや日時の書き間違い、必須項目の漏れがあるとCIが失敗し、公開されません。
 
 ## 記事を書く
 
@@ -16,6 +35,9 @@ description: "一覧や検索結果に表示する概要"
 pubDate: "2027-01-10T09:00:00+09:00"
 updatedDate: "2027-01-12T09:00:00+09:00" # 任意
 tags: ["Rust", "お知らせ"] # 任意
+author: "member-id" # 任意。members/ のファイル名
+coverImage: "./photo.webp" # 任意。記事と同じフォルダの画像
+coverAlt: "画像の説明" # coverImage を使う場合は必須
 ---
 
 本文
@@ -27,13 +49,11 @@ tags: ["Rust", "お知らせ"] # 任意
 
 ## ローカルで確認する
 
-必要なもの: Node.js 24、[rustup](https://rustup.rs/)
+必要なもの: Node.js 24
 
 ```sh
 npm ci
-cargo install wasm-bindgen-cli --version 0.2.132 --locked
-npm run build:wasm   # 初回と、crates/ を変更したとき
-npm run dev          # 未来の日時の記事も表示される
+npm run dev          # 公開前の記事と下書きも表示される
 ```
 
 検索は `npm run build` の後に `npm run preview` で確認できます。
@@ -42,14 +62,14 @@ npm run dev          # 未来の日時の記事も表示される
 | --- | --- |
 | `npm run check` | 型チェック |
 | `npm run build` | 本番ビルドと検索データの作成 |
-| `cargo test` | 描画の計算部分のテスト |
 
 ## 構成
 
-- `src/content/posts/`: 記事
-- `src/config.ts`: サイト名と説明
-- `src/styles/global.css`: 色や余白などの変数と共通スタイル
-- `src/components/HeroCanvas.vue`、`crates/graphics/`: トップページの背景描画
+- `src/content/`: 記事・イベント・メンバー・規約(項目の定義は `src/content.config.ts`)
+- `src/data/site.yaml`: サイト名・連絡先・リンク
+- `design/`: [最終デザイン一覧](design/final-design-list.md)と制作記録
+- `src/styles/global.css`: OPEN SPACEの色・余白・書体と共通スタイル
+- `public/brand/`: ロゴ・公式SNSアイコン
 
 ## 公開の設定
 

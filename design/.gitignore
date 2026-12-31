@@ -1,0 +1,18 @@
+# 公開リポジトリには文書と採用版の画像だけを入れる。旧案と素材の配布物は手元に残す。
+*.png
+!lobby-proposals-v3/open-space-logo-background-v2.png
+!profile/profile-contact-icons-v3.png
+!event-tree/event-tree-upcoming-v2.png
+!blog/blog-index-v1.png
+!blog/blog-article-v1.png
+!calendar/calendar-external-details-v4.png
+!ranking/ranking-articles-v1.png
+!search/search-results-v1.png
+!sitemap/sitemap-v2.png
+!legal/privacy-policy-v1.png
+!legal/terms-of-use-v1.png
+profile/brand-assets/*
+!profile/brand-assets/README.md
+!profile/brand-assets/sources.json
+!profile/brand-assets/selected/
+!profile/brand-assets/selected/*.png

@@ -1,0 +1,34 @@
+{
+  "purpose": "Official social icons for the CoMoFell profile page",
+  "assets": [
+    {
+      "platform": "github",
+      "page": "https://brand.github.com/foundations/logo",
+      "download": "https://brand.github.com/GitHub_Logos.zip",
+      "file": "selected/github.png",
+      "original": "github/GitHub Logos/PNG/GitHub_Invertocat_Black_Clearspace.png"
+    },
+    {
+      "platform": "x",
+      "page": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "download": "https://cdn.sanity.io/files/kjy2lb0k/production/3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c.zip?dl=x-logo.zip",
+      "file": "selected/x.png",
+      "original": "x/logo-black.png"
+    },
+    {
+      "platform": "youtube",
+      "page": "https://brand.youtube/youtube-icon/",
+      "download": "https://www.gstatic.com/marketing-cms/78/29/3e68a1414bb28d0b7e47b44c3c91/youtube-icon.zip",
+      "file": "selected/youtube.png",
+      "original": "youtube/icon-pack/YouTube_Icon/Digital/01 Red/yt_icon_red_digital.png"
+    },
+    {
+      "platform": "note",
+      "page": "https://www.help-note.com/hc/ja/articles/360000235582",
+      "download": "https://www.help-note.com/hc/ja/article_attachments/17204878543513",
+      "file": "selected/note.png",
+      "original": "note/note Visual Identity/main/icon.png"
+    }
+  ],
+  "notes": "Files in selected/ are byte-for-byte copies of the official distributed PNGs. Follow the respective brand guidelines when implementing."
+}

@@ -1,5 +1,7 @@
 ---
 import TagList from '../../components/TagList.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts, groupByTag } from '../../lib/posts';
 
@@ -7,6 +9,7 @@ const groups = groupByTag(await getPublishedPosts());
 ---
 
 <BaseLayout title="タグ" description="タグの一覧">
-  <h1>タグ</h1>
+  <Breadcrumbs items={[{ label: 'blog', href: '/blog/' }, { label: 'タグ' }]} />
+  <PageHero title="タグ" lead="気になるテーマから、学びを探す。" description="公開記事のタグをまとめました。" />
   <TagList tags={groups.map(([name, posts]) => ({ name, count: posts.length }))} />
 </BaseLayout>

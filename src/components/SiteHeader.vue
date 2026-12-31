@@ -1,50 +1,27 @@
 <script setup lang="ts">
 import { SITE } from '../config';
-import { withBase } from '../lib/url';
+import { isExternal, withBase } from '../lib/url';
 
-const links = [
-  { href: withBase('/tags/'), label: 'タグ' },
-  { href: withBase('/search/'), label: '検索' },
-  { href: withBase('/rss.xml'), label: 'RSS' },
-];
+defineProps<{ active?: string }>();
+const logo = withBase('/brand/comofell.png');
 </script>
 
 <template>
   <header class="site-header">
-    <a class="site-title" :href="withBase('/')">{{ SITE.title }}</a>
-    <nav aria-label="メイン">
-      <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
-    </nav>
+    <div class="site-header__inner">
+      <a class="brand" :href="withBase('/')" :aria-label="`${SITE.title} ロビー`">
+        <span class="brand__symbol" aria-hidden="true"><img :src="logo" alt="" width="500" height="500" /></span>
+        <span class="brand__wordmark" aria-hidden="true"><img :src="logo" alt="" width="500" height="500" /></span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a
+          v-for="link in SITE.navigation"
+          :key="link.href"
+          :href="withBase(link.href)"
+          :aria-current="active === link.href ? 'page' : undefined"
+          v-bind="isExternal(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}"
+        >{{ link.label }}</a>
+      </nav>
+    </div>
   </header>
 </template>
-
-<style scoped>
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  width: min(100% - 2.5rem, var(--content-width));
-  margin-inline: auto;
-  padding-block: 1.25rem;
-}
-.site-title {
-  color: var(--text);
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-nav {
-  display: flex;
-  gap: 1.25rem;
-}
-nav a {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  text-decoration: none;
-}
-nav a:hover {
-  color: var(--accent);
-}
-</style>

@@ -1,44 +1,62 @@
 ---
-import HeroCanvas from '../components/HeroCanvas.vue';
+import CommunityIntro from '../components/CommunityIntro.astro';
+import EventCountdown from '../components/EventCountdown.vue';
 import PostList from '../components/PostList.astro';
-import { SITE } from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedPosts } from '../lib/posts';
+import { getEvents, getNews } from '../lib/content';
+import { formatDate } from '../lib/date';
+import { findNextEvent, isHosted } from '../lib/event';
+import { getPublishedPosts, isNews } from '../lib/posts';
+import { builtAt } from '../lib/publish';
+import { isExternal, withBase } from '../lib/url';
 
-const posts = await getPublishedPosts();
+const LIMIT = 2;
+const events = (await getEvents()).filter((event) => event.status === 'scheduled' && isHosted(event));
+const news = (await getNews()).slice(0, LIMIT);
+const posts = (await getPublishedPosts()).filter((post) => !isNews(post)).slice(0, LIMIT);
 ---
 
 <BaseLayout>
-  <section class="hero" slot="hero">
-    <HeroCanvas client:only="vue" />
-    <div class="hero-text">
-      <h1>{SITE.title}</h1>
-      <p>{SITE.description}</p>
-    </div>
+  <CommunityIntro />
+  {
+    findNextEvent(events, builtAt) && (
+      <EventCountdown client:load events={events} builtAt={builtAt} eventsHref={withBase('/events/')} />
+    )
+  }
+
+  {
+    news.length > 0 && (
+      <section class="section" aria-labelledby="news-heading">
+        <h2 class="section-title" id="news-heading">最新情報</h2>
+        <ul class="news-list">
+          {news.map((item) => (
+            <li>
+              <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
+              <span class="badge">{item.label}</span>
+              <a href={item.href} {...(isExternal(item.href) && { target: '_blank', rel: 'noopener noreferrer' })}>{item.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="latest-blog-heading">
+    <h2 class="section-title" id="latest-blog-heading">最新のblog</h2>
+    {posts.length ? <PostList posts={posts} /> : <p>新しい記事を準備しています。</p>}
+    <div class="section-foot"><a class="text-link" href={withBase('/blog/')}>blog一覧へ <span aria-hidden="true">→</span></a></div>
   </section>
-  {posts.length ? <PostList posts={posts} /> : <p>記事はまだありません。</p>}
 </BaseLayout>
 
 <style>
-  .hero {
-    position: relative;
-    display: grid;
-    align-items: center;
-    min-height: 20rem;
-    overflow: hidden;
-    background: var(--hero-background);
-  }
-  .hero-text {
-    position: relative;
-    width: min(100% - 2.5rem, var(--content-width));
-    margin-inline: auto;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.25rem, 7vw, 3.75rem);
-    letter-spacing: -0.02em;
-  }
-  p {
-    margin: 0.5rem 0 0;
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { display: grid; grid-template-columns: 130px 120px 1fr; align-items: baseline; gap: 24px; padding: 15px 14px; border-bottom: 1px solid var(--border); }
+  .news-list time { font-size: 14px; }
+  .news-list a { color: var(--text); text-decoration: none; font-weight: 650; }
+  .news-list a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 600px) {
+    .news-list li { grid-template-columns: auto 1fr; gap: 8px 16px; padding-inline: 0; }
+    .news-list .badge { justify-self: start; }
+    .news-list a { grid-column: 1 / -1; font-size: 15px; }
   }
 </style>

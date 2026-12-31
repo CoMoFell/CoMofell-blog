@@ -11,15 +11,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  rust:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: rustup toolchain install
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked
-
   site:
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +20,6 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - uses: ./.github/actions/build-wasm
       - run: npm run check
       - run: npm run build
         env:

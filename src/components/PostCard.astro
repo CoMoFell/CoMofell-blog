@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate } from '../lib/date';
+import type { Post } from '../lib/posts';
+import { postUrl } from '../lib/url';
+import TagList from './TagList.vue';
+
+interface Props {
+  post: Post;
+}
+const { id, data } = Astro.props.post;
+const href = postUrl(id);
+---
+
+<article class="post-card">
+  {data.coverImage && <Image class="post-card__image" src={data.coverImage} alt={data.coverAlt ?? ''} width={800} />}
+  <div class="post-card__body">
+    <div class="post-card__top">
+      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+      <TagList tags={data.tags.map((name) => ({ name }))} />
+    </div>
+    <h2><a href={href}>{data.title}</a></h2>
+    <p>{data.description}</p>
+    <a class="text-link" href={href} aria-label={`続きを読む: ${data.title}`}>続きを読む <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+
+<style>
+  .post-card { min-width: 0; padding: 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); transition: border-color .15s ease; }
+  .post-card:hover { border-color: var(--green); }
+  .post-card__image { display: block; width: 100%; aspect-ratio: 2.4; object-fit: cover; border-radius: 9px; }
+  .post-card__body { padding: 14px; }
+  .post-card__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  time { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+  h2 { margin: 14px 0 8px; font-size: 22px; }
+  h2 a { color: var(--text); text-decoration: none; }
+  h2 a:hover { color: var(--accent); }
+  p { margin: 0 0 18px; color: var(--text-muted); font-size: 14px; }
+  .text-link { font-size: 14px; }
+  @media (max-width: 760px) { .post-card__body { padding: 8px; } h2 { font-size: 20px; } }
+</style>

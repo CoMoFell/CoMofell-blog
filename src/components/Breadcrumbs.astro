@@ -1,0 +1,12 @@
+---
+import { withBase } from '../lib/url';
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="パンくずリスト" data-pagefind-ignore>
+  <ol>
+    <li><a href={withBase('/')}>ロビー</a></li>
+    {items.map((item) => <li>{item.href ? <a href={withBase(item.href)}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>)}
+  </ol>
+</nav>

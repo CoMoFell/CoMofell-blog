@@ -22,7 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/build-wasm
       - uses: withastro/action@v6
         with:
           node-version: 24

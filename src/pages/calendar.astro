@@ -1,0 +1,24 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EventCalendar from '../components/EventCalendar.vue';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEvents } from '../lib/content';
+import { getPublishedPosts } from '../lib/posts';
+import { builtAt } from '../lib/publish';
+import { postUrl } from '../lib/url';
+
+const events = await getEvents();
+const posts = (await getPublishedPosts()).map(({ id, data }) => ({
+  id,
+  title: data.title,
+  publishedAt: data.pubDate.getTime(),
+  href: postUrl(id),
+}));
+---
+
+<BaseLayout title="Calendar" description="イベントの予定とblogの公開日">
+  <Breadcrumbs items={[{ label: 'Calendar' }]} />
+  <PageHero title="Calendar" lead="予定と発信を、ひとつのカレンダーに。" description="イベントへの関わりと、blogの公開日をまとめて確認できます。" />
+  <EventCalendar client:load events={events} posts={posts} builtAt={builtAt} />
+</BaseLayout>

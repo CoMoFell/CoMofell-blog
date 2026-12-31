@@ -1,0 +1,48 @@
+---
+import { SITE } from '../config';
+import { withBase } from '../lib/url';
+interface Props { profile?: boolean }
+const { profile = false } = Astro.props;
+---
+
+<header class:list={['community-intro', 'brand-divider', { 'community-intro--profile': profile }]}>
+  <img class="community-intro__watermark" src={withBase('/brand/comofell.png')} alt="" width="500" height="500" aria-hidden="true" />
+  <div class="community-intro__content">
+    <p class="community-intro__eyebrow"><span></span>{profile ? 'プロフィール' : 'CoMoFellについて'}</p>
+    <h1>学生とエンジニアが、<br />ともに成長する場所。</h1>
+    <p class="community-intro__english">{SITE.englishName}</p>
+    {profile ? <p class="community-intro__description">交流の機会をつくり、学びの場を技術で支えます。</p>
+      : <>
+        <p class="community-intro__description">学生とエンジニアが交流する場所を作り、<br class="desktop-break" />ともに成長できるカンファレンスや勉強会を運営します。</p>
+        <ul class="community-intro__activities"><li>カンファレンス・勉強会の運営</li><li>フリーWiFi・オンライン配信</li><li>OSSを活用した運営支援</li></ul>
+        <a class="button" href={withBase('/profile/')}>プロフィールを見る <span aria-hidden="true">→</span></a>
+      </>}
+  </div>
+</header>
+
+<style>
+  .community-intro { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 550px; padding: 30px 12px 78px; text-align: center; overflow: hidden; }
+  .community-intro__watermark { position: absolute; z-index: -1; left: 50%; top: 10px; transform: translateX(-50%); width: 520px; height: 520px; object-fit: contain; opacity: .13; pointer-events: none; }
+  .community-intro__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; font-size: 20px; font-weight: 750; }
+  .community-intro__eyebrow span { width: 8px; height: 25px; border-radius: 5px; background: var(--green); }
+  .community-intro h1 { margin: 0 0 12px; font-size: clamp(2.15rem, 5.1vw, 3.6rem); letter-spacing: -.03em; line-height: 1.4; }
+  .community-intro__english { margin: 0 0 20px; font-size: 20px; font-weight: 700; }
+  .community-intro__description { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.9; }
+  .community-intro__activities { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 0; margin: 26px 0; padding: 0; list-style: none; font-size: 14px; font-weight: 650; }
+  .community-intro__activities li { padding-inline: 20px; }
+  .community-intro__activities li + li { border-left: 1px solid var(--border-strong); }
+  .community-intro--profile { min-height: 440px; padding-bottom: 100px; }
+  .community-intro--profile .community-intro__watermark { width: 440px; height: 440px; }
+  @media (max-width: 760px) {
+    .community-intro { min-height: 570px; padding: 30px 0 62px; }
+    .community-intro__watermark { top: 75px; width: 390px; height: 390px; max-width: none; }
+    .community-intro__eyebrow { font-size: 16px; }
+    .community-intro__english { font-size: 13px; margin-block: 16px; }
+    .community-intro__description { font-size: 14px; }
+    .community-intro__activities { gap: 8px; margin-block: 22px; font-size: 11px; }
+    .community-intro__activities li { padding-inline: 5px; }
+    .community-intro--profile { min-height: 390px; }
+    .community-intro--profile .community-intro__watermark { top: 15px; width: 370px; height: 370px; }
+    .desktop-break { display: none; }
+  }
+</style>

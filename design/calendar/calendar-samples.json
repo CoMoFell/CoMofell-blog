@@ -1,0 +1,191 @@
+{
+  "sample": true,
+  "timezone": "Asia/Tokyo",
+  "displayMonth": "2027-01",
+  "selectedDate": "2027-01-16",
+  "weekStartsOn": "monday",
+  "dateGrid": [
+    [
+      {
+        "month": 12,
+        "day": 28
+      },
+      {
+        "month": 12,
+        "day": 29
+      },
+      {
+        "month": 12,
+        "day": 30
+      },
+      {
+        "month": 12,
+        "day": 31
+      },
+      {
+        "month": 1,
+        "day": 1
+      },
+      {
+        "month": 1,
+        "day": 2
+      },
+      {
+        "month": 1,
+        "day": 3
+      }
+    ],
+    [
+      {
+        "month": 1,
+        "day": 4
+      },
+      {
+        "month": 1,
+        "day": 5
+      },
+      {
+        "month": 1,
+        "day": 6
+      },
+      {
+        "month": 1,
+        "day": 7
+      },
+      {
+        "month": 1,
+        "day": 8
+      },
+      {
+        "month": 1,
+        "day": 9
+      },
+      {
+        "month": 1,
+        "day": 10
+      }
+    ],
+    [
+      {
+        "month": 1,
+        "day": 11
+      },
+      {
+        "month": 1,
+        "day": 12
+      },
+      {
+        "month": 1,
+        "day": 13
+      },
+      {
+        "month": 1,
+        "day": 14
+      },
+      {
+        "month": 1,
+        "day": 15
+      },
+      {
+        "month": 1,
+        "day": 16
+      },
+      {
+        "month": 1,
+        "day": 17
+      }
+    ],
+    [
+      {
+        "month": 1,
+        "day": 18
+      },
+      {
+        "month": 1,
+        "day": 19
+      },
+      {
+        "month": 1,
+        "day": 20
+      },
+      {
+        "month": 1,
+        "day": 21
+      },
+      {
+        "month": 1,
+        "day": 22
+      },
+      {
+        "month": 1,
+        "day": 23
+      },
+      {
+        "month": 1,
+        "day": 24
+      }
+    ],
+    [
+      {
+        "month": 1,
+        "day": 25
+      },
+      {
+        "month": 1,
+        "day": 26
+      },
+      {
+        "month": 1,
+        "day": 27
+      },
+      {
+        "month": 1,
+        "day": 28
+      },
+      {
+        "month": 1,
+        "day": 29
+      },
+      {
+        "month": 1,
+        "day": 30
+      },
+      {
+        "month": 1,
+        "day": 31
+      }
+    ]
+  ],
+  "events": [
+    {
+      "id": "comofell-study-example",
+      "title": "CoMoFell 勉強会 #04",
+      "shortTitle": "勉強会 #04",
+      "category": "勉強会",
+      "startsAt": "2027-01-16T13:00:00+09:00",
+      "endsAt": "2027-01-16T17:00:00+09:00",
+      "status": "scheduled",
+      "url": "https://example.com/events/comofell-study-example/"
+    },
+    {
+      "id": "comofell-conference-example",
+      "title": "CoMoFell Conference 2027",
+      "shortTitle": "Conference",
+      "category": "カンファレンス",
+      "startsAt": "2027-01-23T09:00:00+09:00",
+      "endsAt": "2027-01-23T18:00:00+09:00",
+      "status": "scheduled",
+      "url": "https://example.com/events/comofell-conference-example/"
+    },
+    {
+      "id": "comofell-streaming-example",
+      "title": "オンライン配信勉強会",
+      "shortTitle": "配信勉強会",
+      "category": "勉強会",
+      "startsAt": "2027-01-30T14:00:00+09:00",
+      "endsAt": "2027-01-30T17:00:00+09:00",
+      "status": "scheduled",
+      "url": "https://example.com/events/comofell-streaming-example/"
+    }
+  ]
+}

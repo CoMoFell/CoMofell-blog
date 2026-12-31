@@ -1,0 +1,41 @@
+{
+  "sample": true,
+  "metric": "pageviews",
+  "timezone": "Asia/Tokyo",
+  "period": "monthly",
+  "startsAt": "2026-12-01T00:00:00+09:00",
+  "endsAtExclusive": "2027-01-01T00:00:00+09:00",
+  "generatedAt": "2027-01-01T09:00:00+09:00",
+  "entries": [
+    {
+      "rank": 1,
+      "postId": "wifi-record-example",
+      "title": "イベントを支える、WiFi構築の記録",
+      "viewCount": 1420
+    },
+    {
+      "rank": 2,
+      "postId": "oss-operations-example",
+      "title": "OSSではじめる、コミュニティ運営",
+      "viewCount": 980
+    },
+    {
+      "rank": 3,
+      "postId": "conference-backstage-example",
+      "title": "カンファレンス運営の舞台裏",
+      "viewCount": 760
+    },
+    {
+      "rank": 4,
+      "postId": "study-report-example",
+      "title": "勉強会で共有した、学びの記録",
+      "viewCount": 510
+    },
+    {
+      "rank": 5,
+      "postId": "streaming-report-example",
+      "title": "はじめてのオンライン配信を振り返る",
+      "viewCount": 420
+    }
+  ]
+}

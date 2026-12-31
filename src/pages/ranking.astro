@@ -1,0 +1,13 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="ランキング" noindex>
+  <Breadcrumbs items={[{ label: 'ランキング' }]} />
+  <PageHero title="ランキング" lead="よく読まれている、学びの記録。" description="blogの記事を、閲覧数の多い順に紹介します。" />
+  <p class="empty-state">閲覧数の集計を準備しています。</p>
+  <div class="centered-actions"><a class="button" href={withBase('/blog/')}>blog一覧へ <span aria-hidden="true">→</span></a></div>
+</BaseLayout>

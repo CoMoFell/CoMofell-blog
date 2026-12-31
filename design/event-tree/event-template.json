@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "comofell-study-example",
+  "title": "CoMoFell 勉強会 #04",
+  "url": "https://example.com/events/comofell-study-example/",
+  "publishedAt": "2026-12-31T09:00:00+09:00",
+  "updatedAt": "2026-12-31T09:00:00+09:00",
+  "startsAt": "2027-01-16T13:00:00+09:00",
+  "endsAt": "2027-01-16T17:00:00+09:00",
+  "status": "scheduled",
+  "relationships": ["organizer"],
+  "category": "勉強会"
+}

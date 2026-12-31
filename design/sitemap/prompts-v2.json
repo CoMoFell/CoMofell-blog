@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "edit",
+  "references": [
+    "design/sitemap/sitemap-v1.png"
+  ],
+  "outputs": [
+    {
+      "file": "sitemap-v2.png",
+      "prompt": "Use case: ui-mockup. Edit the supplied CoMoFell sitemap PNG conservatively. Preserve the exact OPEN SPACE design, original logo, all eight header links, active サイトマップ underline, title watermark, four existing 2x2 page groups, typography and colors. Extend the canvas vertically if needed; do not shrink text. Add a compact fifth full-width section BELOW the four existing panels and ABOVE the inquiry line. Green short heading bar, heading ご利用にあたって. Inside, two horizontally arranged blue text links with concise descriptions: プライバシーポリシー → / 個人情報・アクセス解析の取扱い。 and 利用規約 → / サイトの利用とコンテンツのルール。 No participant names, photos or other content. In the bottom footer add links プライバシーポリシー | 利用規約 | サイトマップ, preserving © CoMoFell and デザイン検討用. Keep inquiry email official@comofell.jp. Preserve the original top theme/image strip text and add small 全8ページ＋ご利用にあたって in it if enough room. This is a static PNG design proposal; links are visual. Header must stay eight main pages only."
+    }
+  ]
+}

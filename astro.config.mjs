@@ -9,7 +9,7 @@ export default defineConfig({
   site: siteUrl.origin,
   base: siteUrl.pathname,
   trailingSlash: 'always',
-  integrations: [vue(), sitemap()],
+  integrations: [vue(), sitemap({ filter: (page) => !page.endsWith('/ranking/') })],
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },

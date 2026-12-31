@@ -1,8 +1,10 @@
 ---
+import '@fontsource-variable/noto-sans-jp/wght.css';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.vue';
+import SiteFooter from '../components/SiteFooter.astro';
 import { SITE } from '../config';
-import { withBase } from '../lib/url';
+import { withBase, withoutBase } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -15,6 +17,10 @@ const { title, description = SITE.description, type = 'website', noindex = false
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const beaconToken = import.meta.env.PROD && import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const path = withoutBase(Astro.url.pathname);
+const active = /^\/(posts|tags)\//.test(path)
+  ? '/blog/'
+  : SITE.navigation.find(({ href }) => (href === '/' ? path === '/' : path.startsWith(href)))?.href;
 ---
 
 <!doctype html>
@@ -22,7 +28,7 @@ const beaconToken = import.meta.env.PROD && import.meta.env.PUBLIC_CF_BEACON_TOK
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -49,9 +55,9 @@ const beaconToken = import.meta.env.PROD && import.meta.env.PUBLIC_CF_BEACON_TOK
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
-    <SiteHeader />
+    <SiteHeader active={active} />
     <slot name="hero" />
     <main id="main"><slot /></main>
-    <footer>© {SITE.title}</footer>
+    <SiteFooter />
   </body>
 </html>

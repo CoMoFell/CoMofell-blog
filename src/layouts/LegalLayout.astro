@@ -1,0 +1,45 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../lib/date';
+
+interface Props {
+  title: string;
+  lead: string;
+  description: string;
+  draft: boolean;
+  effectiveDate: Date | null;
+  updatedAt: Date | null;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { title, lead, description, draft, effectiveDate, updatedAt, headings } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={draft}>
+  <Breadcrumbs items={[{ label: title }]} />
+  <PageHero title={title} lead={lead} />
+  <div class="legal-draft" data-pagefind-ignore>
+    {draft && <span class="badge">草案</span>}
+    {effectiveDate && <span>施行日：{formatDate(effectiveDate)}</span>}
+    {updatedAt && <span>最終更新日：{formatDate(updatedAt)}</span>}
+  </div>
+  <div class="legal-grid" data-pagefind-body data-pagefind-filter="type:ページ" data-pagefind-meta={`title:${title}`}>
+    <aside class="toc legal-toc" aria-label="目次" data-pagefind-ignore><h2 class="section-title">目次</h2><ol>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></aside>
+    <article class="prose legal-copy"><slot /></article>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-draft { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 36px; font-size: 13px; }
+  .legal-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 38px; align-items: start; }
+  .legal-toc { padding: 0 24px 0 0; border-left: 0; border-right: 1px solid var(--border); }
+  .legal-toc a { color: var(--text); font-size: 13px; }
+  .legal-copy { font-size: 14px; line-height: 2; }
+  .legal-copy :global(> h1) { display: none; }
+  .legal-copy :global(h2) { font-size: 23px; }
+  .legal-copy :global(h3) { font-size: 18px; }
+  .legal-copy :global(th), .legal-copy :global(td) { min-width: 105px; }
+  @media (max-width: 850px) { .legal-grid { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; } .legal-toc { padding-right: 18px; } }
+  @media (max-width: 680px) { .legal-grid { display: flex; flex-direction: column; } .legal-grid > * { width: 100%; } .legal-toc { border: 1px solid var(--border); padding: 20px; } .legal-copy :global(h2) { font-size: 20px; } }
+</style>

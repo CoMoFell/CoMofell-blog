@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { getLegalPages } from '../lib/content';
+
+export async function getStaticPaths() {
+  return (await getLegalPages()).map((page) => ({ params: { legal: page.id }, props: { page } }));
+}
+
+interface Props {
+  page: Awaited<ReturnType<typeof getLegalPages>>[number];
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+
+<LegalLayout {...page.data} headings={headings}><Content /></LegalLayout>
