@@ -17,7 +17,7 @@ const started = computed(() => !!event.value && event.value.startsAt <= now.valu
     <div class="countdown__content">
       <p v-if="started">{{ event.title }} <span class="countdown__state">開催中</span></p>
       <p v-else-if="days === 0">{{ event.title }} <span class="countdown__state">本日開催</span></p>
-      <p v-else>{{ event.title }}まで <span class="countdown__days">あと <strong>{{ days }}</strong> 日</span></p>
+      <p v-else>{{ event.title }}まで <span class="countdown__days">あと <strong :style="{ '--days': days }"><span>{{ days }}</span></strong> 日</span></p>
       <span class="countdown__date">{{ formatPeriod(event.startsAt, event.endsAt) }}</span>
     </div>
     <a class="button" :href="eventsHref">イベント詳細 <span aria-hidden="true">→</span></a>
@@ -32,6 +32,16 @@ p { margin: 0; font-size: 20px; font-weight: 750; line-height: 1.6; }
 .countdown__days { white-space: nowrap; }
 .countdown__days strong { display: inline-block; position: relative; margin-inline: 3px; font-size: 44px; line-height: 1.15; }
 .countdown__days strong::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 5px; background: var(--blue); border-radius: 4px; }
+/* 正しい日数は文字として残したまま隠し、上に重ねた数字だけを数え上げる。 */
+@property --days { syntax: '<integer>'; inherits: false; initial-value: 0; }
+@keyframes count-up { from { --days: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (content: '' / '') {
+    .countdown__days strong { counter-reset: days var(--days); animation: count-up 1s var(--motion-ease) .3s backwards; }
+    .countdown__days strong > span { opacity: 0; }
+    .countdown__days strong::before { position: absolute; inset: 0; text-align: right; content: counter(days) / ''; }
+  }
+}
 .countdown__state { margin-left: 8px; padding: 2px 14px; border-radius: 999px; background: var(--green); font-size: 16px; white-space: nowrap; }
 .countdown__date { display: block; margin-top: 7px; font-size: 14px; }
 .button { flex-shrink: 0; padding-inline: 20px; font-size: 13px; }

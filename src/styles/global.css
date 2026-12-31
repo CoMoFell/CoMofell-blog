@@ -15,6 +15,12 @@
   --blue-soft: #eaf7fd;
   --accent: #006cce;
   --accent-soft: #eaf6dc;
+  /* 動きの調整はここで行う。 */
+  --motion-fast: .18s; /* カードの反応、ページの切り替え */
+  --motion-enter: .5s; /* ページを開いたときの登場 */
+  --motion-step: .08s; /* 登場する要素どうしの間隔 */
+  --motion-rise: 16px; /* 現れるときに動く距離 */
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -168,6 +174,43 @@ mark { background: #e1f3c2; color: var(--text); padding-inline: 2px; }
   .prose { font-size: 15px; }
   .contact-line { gap: 10px; font-size: 17px; }
   .contact-line strong { width: 100%; text-align: center; font-size: 20px; }
+}
+main :is(.post-card, .member-card, .tree__card):is(:hover, :has(:focus-visible)) { border-color: var(--green); }
+
+/* 動き。「視差効果を減らす」設定と印刷では、完成した状態をそのまま表示する。
+   カードの反応は transform、登場は translate / scale を使い、互いに上書きしない。 */
+@keyframes rise { from { opacity: 0; translate: 0 var(--motion-rise); } }
+@keyframes appear { from { opacity: 0; scale: .94; } }
+@keyframes grow-x { from { scale: 0 1; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--motion-fast); }
+
+  .community-intro__watermark, .page-hero__watermark { animation: appear calc(var(--motion-enter) * 1.4) var(--motion-ease) backwards; }
+  .community-intro__content > *, .page-hero__content > * { animation: rise var(--motion-enter) var(--motion-ease) backwards; animation-delay: calc(var(--motion-step) * var(--step, 1)); }
+  :is(.community-intro__content, .page-hero__content) > :nth-child(2) { --step: 2; }
+  :is(.community-intro__content, .page-hero__content) > :nth-child(3) { --step: 3; }
+  :is(.community-intro__content, .page-hero__content) > :nth-child(4) { --step: 4; }
+  :is(.community-intro__content, .page-hero__content) > :nth-child(5) { --step: 5; }
+  :is(.community-intro__content, .page-hero__content) > :nth-child(6) { --step: 6; }
+  .brand-divider::after { animation: grow-x calc(var(--motion-enter) * 1.6) var(--motion-ease) backwards; }
+
+  .post-card, .member-card, .tree__card { transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+  :is(.post-card, .member-card, .tree__card):is(:hover, :has(:focus-visible)) { transform: translateY(-4px); box-shadow: 0 10px 24px rgb(16 19 54 / .1); }
+
+  /* スクロールに合わせて現れる。未対応のブラウザでは最初から表示する。
+     圧縮時に壊れるため、animation-timeline は省略形の animation と一緒に使わない。
+   画面の下端から80px入れば完成するので、ページの最後にある要素も必ず表示される。 */
+  @supports (animation-timeline: view()) {
+    .section > .section-title, .news-list li, .activity-list li, .post-card, .member-card, .sitemap-panel, .upcoming {
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 80px;
+    }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
