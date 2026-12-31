@@ -1,0 +1,31 @@
+---
+import type { Post } from '../lib/posts';
+import { postUrl } from '../lib/url';
+import PostCard from './PostCard.vue';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<div class="post-list">
+  {
+    posts.map(({ id, data }) => (
+      <PostCard
+        href={postUrl(id)}
+        title={data.title}
+        description={data.description}
+        pubDate={data.pubDate}
+        tags={data.tags}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+</style>

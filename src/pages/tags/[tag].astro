@@ -1,0 +1,21 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, groupByTag, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const groups = groupByTag(await getPublishedPosts());
+  return groups.map(([tag, posts]) => ({ params: { tag }, props: { tag, posts } }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`タグ: ${tag}`} description={`「${tag}」の記事一覧`}>
+  <h1>タグ: {tag}</h1>
+  <PostList posts={posts} />
+</BaseLayout>

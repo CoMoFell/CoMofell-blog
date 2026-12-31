@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import TagList from '../../components/TagList.vue';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/date';
+import { getPublishedPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={description} type="article">
+  <article data-pagefind-body>
+    <header>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <p class="dates" data-pagefind-ignore>
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>(更新: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)</span>}
+      </p>
+      <TagList tags={tags.map((name) => ({ name }))} />
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .dates {
+    margin: 0.5rem 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+</style>

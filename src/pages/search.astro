@@ -1,0 +1,10 @@
+---
+import SearchBox from '../components/SearchBox.vue';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="検索" description="記事の検索">
+  <h1>検索</h1>
+  <SearchBox client:load />
+  <noscript><p>検索にはJavaScriptが必要です。</p></noscript>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import HeroCanvas from '../components/HeroCanvas.vue';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout>
+  <section class="hero" slot="hero">
+    <HeroCanvas client:only="vue" />
+    <div class="hero-text">
+      <h1>{SITE.title}</h1>
+      <p>{SITE.description}</p>
+    </div>
+  </section>
+  {posts.length ? <PostList posts={posts} /> : <p>記事はまだありません。</p>}
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 20rem;
+    overflow: hidden;
+    background: var(--hero-background);
+  }
+  .hero-text {
+    position: relative;
+    width: min(100% - 2.5rem, var(--content-width));
+    margin-inline: auto;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0.5rem 0 0;
+  }
+</style>

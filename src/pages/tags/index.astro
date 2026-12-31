@@ -1,0 +1,12 @@
+---
+import TagList from '../../components/TagList.vue';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, groupByTag } from '../../lib/posts';
+
+const groups = groupByTag(await getPublishedPosts());
+---
+
+<BaseLayout title="タグ" description="タグの一覧">
+  <h1>タグ</h1>
+  <TagList tags={groups.map(([name, posts]) => ({ name, count: posts.length }))} />
+</BaseLayout>

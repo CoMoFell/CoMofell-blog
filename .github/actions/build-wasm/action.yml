@@ -1,0 +1,41 @@
+name: Build WASM
+description: crates/graphics をビルドし、src/wasm/ に出力する
+
+runs:
+  using: composite
+  steps:
+    - name: Read wasm-bindgen version
+      id: version
+      shell: bash
+      run: |
+        version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+        test -n "$version"
+        echo "wasm-bindgen=$version" >> "$GITHUB_OUTPUT"
+
+    - name: Install Rust toolchain
+      shell: bash
+      run: rustup toolchain install
+
+    - name: Cache wasm-bindgen-cli
+      id: cli
+      uses: actions/cache@v6
+      with:
+        path: ~/.cargo/bin/wasm-bindgen
+        key: wasm-bindgen-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.wasm-bindgen }}
+
+    - name: Install wasm-bindgen-cli
+      if: steps.cli.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo install wasm-bindgen-cli --version "${{ steps.version.outputs.wasm-bindgen }}" --locked --force
+
+    - name: Cache WASM
+      id: wasm
+      uses: actions/cache@v6
+      with:
+        path: src/wasm
+        key: wasm-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'crates/**', 'scripts/build-wasm.mjs') }}
+
+    - name: Build WASM
+      if: steps.wasm.outputs.cache-hit != 'true'
+      shell: bash
+      run: node scripts/build-wasm.mjs
