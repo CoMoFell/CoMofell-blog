@@ -78,7 +78,7 @@ tags:
 | `description` | ○ | 一覧や検索結果に出る短い説明 |
 | `pubDate` | ○ | 公開日時。最後の `+09:00` は日本時間を表すので、必ず付ける |
 | `tags` | | タグ。記号は `.` `+` `#` `_` `-` だけ使える |
-| `author` | | 執筆者。`src/content/members/` のファイル名から `.md` を除いたもの |
+| `author` | | 執筆者。`src/content/members/` のファイル名から `.md` を除いたもの(小文字)。**メンバーのファイルがなければ書かない** |
 | `updatedDate` | | 更新した日時 |
 | `coverImage` | | 記事の一番上と一覧に出る画像 |
 | `coverAlt` | | `coverImage` の内容の説明。画像を使う場合は必須 |
@@ -261,6 +261,7 @@ posts → first-meetup data does not match collection schema.
 | coverImage を使う場合は… | `coverAlt` に画像の説明を書く |
 | 公開する(draft: false)には、施行日… | `effectiveDate` に施行日を書く |
 | `Required` | 必須の項目が抜けている。項目名の書き間違いも確認する |
+| author「…」が src/content/members/ にありません | メンバーのファイルを追加するか、`author` の行を消す。ファイル名と `author` は、どちらも小文字で書く |
 | `Could not find requested image` | 画像を追加したか、ファイル名が大文字・小文字まで同じか確認する |
 
 原因がわからないときは、エラーの画面を添えて、PRのコメントで開発担当に相談してください。

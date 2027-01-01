@@ -19,9 +19,6 @@ interface Props {
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, tags, coverImage, coverAlt } = post.data;
 const author = post.data.author && (await getEntry(post.data.author));
-if (post.data.author && !author) {
-  throw new Error(`${post.id}: author「${post.data.author.id}」が src/content/members/ にありません`);
-}
 const { Content, headings } = await render(post);
 ---
 
